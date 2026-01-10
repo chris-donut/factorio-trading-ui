@@ -102,3 +102,127 @@
   stroke-width: 2;
   stroke-dasharray: 5, 5;
 }
+
+/* Ralph Wiggum Easter Egg Styles */
+.ralph-wiggum-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ralph-avatar {
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.ralph-avatar.wiggling {
+  animation: ralph-wiggle 0.3s ease-in-out;
+}
+
+.ralph-speech-bubble {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 2px solid #f59e0b;
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+  position: relative;
+  max-width: 280px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ralph-speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right-color: #f59e0b;
+}
+
+.ralph-speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: #fef3c7;
+}
+
+.ralph-quote {
+  display: block;
+  font-size: 0.875rem;
+  color: #78350f;
+  font-style: italic;
+}
+
+.ralph-attribution {
+  display: block;
+  font-size: 0.75rem;
+  color: #92400e;
+  text-align: right;
+  margin-top: 0.25rem;
+}
+
+.ralph-speech-bubble.fade-out {
+  opacity: 0.5;
+  transform: scale(0.98);
+  transition: all 0.15s ease-out;
+}
+
+.ralph-speech-bubble.fade-in {
+  opacity: 1;
+  transform: scale(1);
+  transition: all 0.15s ease-in;
+}
+
+@keyframes ralph-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-5deg); }
+}
+
+/* Ralph Mini (status bar version) */
+.ralph-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ralph-mini-avatar {
+  font-size: 1rem;
+}
+
+.ralph-mini-quote {
+  font-size: 0.75rem;
+  color: #78350f;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dark mode support for Ralph */
+.dark .ralph-speech-bubble {
+  background: linear-gradient(135deg, #451a03, #78350f);
+  border-color: #f59e0b;
+}
+
+.dark .ralph-speech-bubble::after {
+  border-right-color: #451a03;
+}
+
+.dark .ralph-quote {
+  color: #fef3c7;
+}
+
+.dark .ralph-attribution {
+  color: #fde68a;
+}
+
+.dark .ralph-mini-quote {
+  color: #fde68a;
+}

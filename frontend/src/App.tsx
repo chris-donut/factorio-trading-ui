@@ -3,8 +3,9 @@ import { ReactFlowProvider } from 'reactflow';
 import GraphCanvas from '@/components/Graph/GraphCanvas';
 import { useWebSocket } from '@/hooks/useWebSocket';
 import { useGraphStore } from '@/stores/graphStore';
-import { Play, Square, Plus, Save, FolderOpen } from 'lucide-react';
+import { Plus, Save } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { RalphWiggumMini } from '@/components/RalphWiggum';
 
 function App() {
   const { isConnected } = useWebSocket();
@@ -119,8 +120,9 @@ function App() {
 
       {/* Status Bar */}
       <div className="bg-gray-100 border-t px-4 py-2 text-sm text-gray-600">
-        <div className="flex justify-between">
+        <div className="flex justify-between items-center">
           <span>{nodes.length} nodes</span>
+          <RalphWiggumMini tradingMode={true} />
           <span>Ready</span>
         </div>
       </div>
